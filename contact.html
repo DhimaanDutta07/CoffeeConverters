@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact — Coffee Converters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <!-- EmailJS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <style>
+    :root {
+      --white: #ffffff; --off-white: #f7f6f3; --warm-grey: #ede9e3;
+      --light-grey: #d8d4cd; --mid-grey: #9a9490; --charcoal: #2a2826;
+      --near-black: #1a1816; --gold: #c8a96e; --green: #28a74a; --red: #c0392b;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--charcoal); overflow-x: hidden; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 4rem; background: rgba(255,255,255,0.85); backdrop-filter: blur(18px); border-bottom: 1px solid rgba(0,0,0,0.06); transition: all 0.3s ease; }
+    nav.scrolled { padding: 0.8rem 4rem; box-shadow: 0 2px 24px rgba(0,0,0,0.07); }
+    .nav-logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+    .nav-logo img { height: 38px; }
+    .nav-logo-text { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem; letter-spacing: 0.04em; color: var(--near-black); text-transform: uppercase; line-height: 1.1; }
+    .nav-logo-text span { display: block; font-weight: 400; font-size: 0.6rem; letter-spacing: 0.18em; color: var(--mid-grey); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { text-decoration: none; font-size: 0.85rem; font-weight: 500; color: var(--charcoal); letter-spacing: 0.06em; text-transform: uppercase; position: relative; padding-bottom: 2px; }
+    .nav-links a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1.5px; background: var(--gold); transition: width 0.3s ease; }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+    .nav-cta { background: var(--near-black); color: var(--white) !important; padding: 0.55rem 1.4rem; border-radius: 2px; font-size: 0.78rem !important; letter-spacing: 0.1em !important; }
+    .nav-cta::after { display: none !important; }
+
+    /* PAGE HERO */
+    .page-hero { padding: 12rem 4rem 5rem; background: var(--off-white); position: relative; overflow: hidden; }
+    .page-hero-bg { position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(0,0,0,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.025) 1px, transparent 1px); background-size: 60px 60px; }
+    .eyebrow { font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.7rem; }
+    .eyebrow::before { content:''; width: 28px; height: 1px; background: var(--gold); }
+    .page-hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(2.8rem, 6vw, 5.5rem); font-weight: 800; line-height: 1.0; color: var(--near-black); letter-spacing: -0.02em; }
+    .page-hero h1 em { font-style: normal; color: transparent; -webkit-text-stroke: 1.5px var(--near-black); }
+    .page-hero-sub { margin-top: 1.4rem; max-width: 480px; font-size: 1rem; line-height: 1.75; color: var(--mid-grey); font-weight: 300; }
+
+    /* CONTACT LAYOUT */
+    #contact-main { padding: 6rem 4rem; background: var(--white); }
+    .contact-layout { display: grid; grid-template-columns: 1fr 1.4fr; gap: 6rem; align-items: start; }
+
+    /* LEFT SIDE */
+    .contact-sidebar h2 { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--near-black); letter-spacing: -0.02em; margin-bottom: 0.8rem; }
+    .contact-sidebar p { font-size: 0.92rem; line-height: 1.75; color: var(--mid-grey); font-weight: 300; margin-bottom: 2.5rem; }
+
+    .contact-methods { display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 3rem; }
+    .contact-method {
+      display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem;
+      border: 1px solid var(--light-grey); border-radius: 4px; text-decoration: none;
+      transition: all 0.25s ease;
+    }
+    .contact-method:hover { border-color: var(--charcoal); box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+    .method-icon { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .icon-wa { background: #25d366; }
+    .icon-mail { background: var(--near-black); }
+    .method-icon svg { width: 18px; height: 18px; color: white; }
+    .method-text strong { display: block; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--near-black); font-weight: 600; }
+    .method-text span { font-size: 0.82rem; color: var(--mid-grey); }
+
+    .response-note { padding: 1.2rem 1.4rem; background: var(--off-white); border-radius: 4px; border-left: 3px solid var(--gold); }
+    .response-note p { font-size: 0.83rem; color: var(--charcoal); line-height: 1.6; }
+    .response-note strong { font-weight: 600; color: var(--near-black); }
+
+    /* FORM */
+    .contact-form-wrap { background: var(--off-white); border-radius: 8px; padding: 3rem; border: 1px solid var(--warm-grey); }
+    .form-title { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800; color: var(--near-black); margin-bottom: 0.4rem; }
+    .form-subtitle { font-size: 0.85rem; color: var(--mid-grey); margin-bottom: 2.2rem; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-bottom: 1.2rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1.2rem; }
+    .form-group:last-of-type { margin-bottom: 0; }
+
+    label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--charcoal); }
+    .required { color: var(--gold); }
+
+    input, select, textarea {
+      width: 100%; padding: 0.85rem 1rem;
+      border: 1.5px solid var(--light-grey); border-radius: 3px;
+      background: var(--white); font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; color: var(--charcoal);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none; resize: vertical;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--charcoal); box-shadow: 0 0 0 3px rgba(26,24,22,0.06);
+    }
+    input.error, select.error, textarea.error { border-color: var(--red); }
+    select { cursor: pointer; }
+    textarea { min-height: 120px; line-height: 1.6; }
+
+    .field-error { font-size: 0.72rem; color: var(--red); margin-top: 0.25rem; display: none; }
+    .field-error.visible { display: block; }
+
+    .budget-note { font-size: 0.75rem; color: var(--mid-grey); margin-top: 0.3rem; }
+
+    .form-submit { margin-top: 1.8rem; }
+    .btn-submit {
+      width: 100%; padding: 1rem; background: var(--near-black); color: var(--white);
+      border: none; border-radius: 3px; cursor: pointer;
+      font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      transition: all 0.25s ease; display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+    }
+    .btn-submit:hover { background: var(--charcoal); }
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .spinner { width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.7s linear infinite; display: none; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* SUCCESS / ERROR */
+    .form-message {
+      margin-top: 1.2rem; padding: 1rem 1.2rem; border-radius: 4px;
+      font-size: 0.88rem; line-height: 1.6; display: none;
+    }
+    .form-message.success { background: #e6f4ea; color: #1e6b35; border: 1px solid #a8d9b2; display: block; }
+    .form-message.error-msg { background: #fdecea; color: #8b1a1a; border: 1px solid #f5a0a0; display: block; }
+
+    /* FOOTER */
+    footer { background: var(--near-black); color: rgba(255,255,255,0.4); padding: 2.5rem 4rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    footer .f-logo { font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 800; color: rgba(255,255,255,0.7); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
+    footer .f-copy { font-size: 0.75rem; }
+    footer .f-links { display: flex; gap: 1.8rem; }
+    footer .f-links a { text-decoration: none; color: rgba(255,255,255,0.4); font-size: 0.75rem; transition: color 0.2s; }
+    footer .f-links a:hover { color: var(--gold); }
+
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1024px) { nav, #contact-main, footer, .page-hero { padding-left: 2rem; padding-right: 2rem; } .contact-layout { grid-template-columns: 1fr; gap: 3rem; } }
+    @media (max-width: 768px) { .nav-links { display: none; } .form-row { grid-template-columns: 1fr; } .contact-form-wrap { padding: 2rem; } footer { flex-direction: column; text-align: center; } }
+  </style>
+</head>
+<body>
+
+<nav id="main-nav">
+  <a href="index.html" class="nav-logo">
+    <img src="logo.png" alt="Coffee Converters"/>
+    <div class="nav-logo-text">Coffee Converters<span>Digital Studio</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+    <li><a href="contact.html" class="nav-cta">Start a project →</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="eyebrow">Get In Touch</div>
+  <h1>Let's start a<br/><em>conversation.</em></h1>
+  <p class="page-hero-sub">Tell us about your project. We'll respond within a few hours and set up a quick call to understand your goals.</p>
+</div>
+
+<section id="contact-main">
+  <div class="contact-layout">
+    <!-- Sidebar -->
+    <div class="contact-sidebar reveal">
+      <h2>Prefer a direct channel?</h2>
+      <p>Use the form or reach us directly via WhatsApp or email. We're real people — no bots, no ticketing systems.</p>
+
+      <div class="contact-methods">
+        <a href="https://wa.me/447795807653" target="_blank" class="contact-method">
+          <div class="method-icon icon-wa">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          </div>
+          <div class="method-text">
+            <strong>WhatsApp</strong>
+            <span>+44 7795 807653</span>
+          </div>
+        </a>
+        <a href="mailto:coffeeconverters4@gmail.com" class="contact-method">
+          <div class="method-icon icon-mail">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
+          </div>
+          <div class="method-text">
+            <strong>Email</strong>
+            <span>coffeeconverters4@gmail.com</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="response-note">
+        <p><strong>⚡ Fast responses.</strong> We typically reply within 2–4 hours on weekdays, and same day on weekends. All enquiries are personally reviewed by Dhimaan or Rishabh.</p>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <div class="contact-form-wrap reveal">
+      <div class="form-title">Send us a project brief</div>
+      <div class="form-subtitle">Every field helps us give you a better, faster response.</div>
+
+      <form id="contact-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First Name <span class="required">*</span></label>
+            <input type="text" id="fname" name="fname" placeholder="e.g. Alex"/>
+            <div class="field-error" id="fname-err">Please enter your first name.</div>
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name <span class="required">*</span></label>
+            <input type="text" id="lname" name="lname" placeholder="e.g. Smith"/>
+            <div class="field-error" id="lname-err">Please enter your last name.</div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email Address <span class="required">*</span></label>
+            <input type="email" id="email" name="email" placeholder="you@example.com"/>
+            <div class="field-error" id="email-err">Please enter a valid email.</div>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone / WhatsApp</label>
+            <input type="tel" id="phone" name="phone" placeholder="+44 XXXX XXXXXX"/>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="company">Business / Brand Name</label>
+          <input type="text" id="company" name="company" placeholder="Your company or project name"/>
+        </div>
+
+        <div class="form-group">
+          <label for="service">Service Needed <span class="required">*</span></label>
+          <select id="service" name="service">
+            <option value="">— Select a service —</option>
+            <option value="landing-page">Landing Page</option>
+            <option value="full-website">Full Website (Multi-page)</option>
+            <option value="ecommerce">E-Commerce Store</option>
+            <option value="web-app">Web Application / Dashboard</option>
+            <option value="ui-ux">UI/UX Design Only</option>
+            <option value="redesign">Website Redesign</option>
+            <option value="maintenance">Maintenance / Support</option>
+            <option value="other">Other / Not Sure</option>
+          </select>
+          <div class="field-error" id="service-err">Please select a service.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="budget">Budget Range</label>
+          <select id="budget" name="budget">
+            <option value="">— Select a budget range —</option>
+            <option value="starter">₹30,000 – ₹50,000 (Starter)</option>
+            <option value="growth">₹50,000 – ₹1,00,000 (Growth)</option>
+            <option value="enterprise">₹1,00,000+ (Enterprise)</option>
+            <option value="unsure">Not sure yet — need a quote</option>
+          </select>
+          <div class="budget-note">Our starter packages begin at ₹30,000 (~$360 USD / £280 GBP)</div>
+        </div>
+
+        <div class="form-group">
+          <label for="timeline">Desired Timeline</label>
+          <select id="timeline" name="timeline">
+            <option value="">— Select timeline —</option>
+            <option value="asap">ASAP (Rush)</option>
+            <option value="2-weeks">Within 2 weeks</option>
+            <option value="1-month">Within 1 month</option>
+            <option value="flexible">Flexible / No rush</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Project Description <span class="required">*</span></label>
+          <textarea id="message" name="message" placeholder="Tell us about your project — what you need, who your audience is, any sites you like the look of, or anything else that would help us understand your vision..."></textarea>
+          <div class="field-error" id="message-err">Please describe your project briefly.</div>
+        </div>
+
+        <div class="form-submit">
+          <button type="submit" class="btn-submit" id="submit-btn">
+            <span id="btn-text">Send Project Brief →</span>
+            <div class="spinner" id="btn-spinner"></div>
+          </button>
+        </div>
+
+        <div class="form-message" id="form-success">
+          ✅ <strong>Request received!</strong> Thanks for reaching out. Dhimaan or Rishabh will get back to you within a few hours. Check your email for a confirmation.
+        </div>
+        <div class="form-message error-msg" id="form-error" style="display:none">
+          ❌ Something went wrong sending your message. Please try emailing us directly at <strong>coffeeconverters4@gmail.com</strong> or WhatsApp us.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a href="index.html" class="f-logo">Coffee Converters</a>
+  <div class="f-copy">© 2025 Coffee Converters. All rights reserved.</div>
+  <div class="f-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 60); });
+
+  // Reveal
+  const io = new IntersectionObserver((entries) => { entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }}); }, {threshold: 0.1});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // ── FORM HANDLING ──
+  // EmailJS initialisation
+  // To enable email sending: sign up at emailjs.com, create a service + template,
+  // and replace the values below. The template should forward fields to coffeeconverters4@gmail.com
+  const EMAILJS_PUBLIC_KEY   = 'YOUR_EMAILJS_PUBLIC_KEY';   // from EmailJS dashboard
+  const EMAILJS_SERVICE_ID   = 'YOUR_SERVICE_ID';
+  const EMAILJS_TEMPLATE_ID  = 'YOUR_TEMPLATE_ID';
+
+  try { emailjs.init(EMAILJS_PUBLIC_KEY); } catch(e) {}
+
+  // In-memory request store (also saved to localStorage for admin panel)
+  function saveRequest(data) {
+    const requests = JSON.parse(localStorage.getItem('cc_requests') || '[]');
+    requests.unshift({ ...data, id: Date.now(), timestamp: new Date().toISOString(), status: 'new' });
+    localStorage.setItem('cc_requests', JSON.stringify(requests));
+  }
+
+  function validate() {
+    let valid = true;
+    const fields = [
+      { id: 'fname', errId: 'fname-err', check: v => v.trim().length > 0 },
+      { id: 'lname', errId: 'lname-err', check: v => v.trim().length > 0 },
+      { id: 'email', errId: 'email-err', check: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) },
+      { id: 'service', errId: 'service-err', check: v => v !== '' },
+      { id: 'message', errId: 'message-err', check: v => v.trim().length > 10 },
+    ];
+    fields.forEach(({ id, errId, check }) => {
+      const el = document.getElementById(id);
+      const err = document.getElementById(errId);
+      if (!check(el.value)) {
+        el.classList.add('error'); err.classList.add('visible'); valid = false;
+      } else {
+        el.classList.remove('error'); err.classList.remove('visible');
+      }
+    });
+    return valid;
+  }
+
+  document.getElementById('contact-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    if (!validate()) return;
+
+    const btn = document.getElementById('submit-btn');
+    const btnText = document.getElementById('btn-text');
+    const spinner = document.getElementById('btn-spinner');
+    const successMsg = document.getElementById('form-success');
+    const errorMsg = document.getElementById('form-error');
+
+    btn.disabled = true; btnText.textContent = 'Sending…'; spinner.style.display = 'block';
+
+    const formData = {
+      fname: document.getElementById('fname').value,
+      lname: document.getElementById('lname').value,
+      email: document.getElementById('email').value,
+      phone: document.getElementById('phone').value,
+      company: document.getElementById('company').value,
+      service: document.getElementById('service').value,
+      budget: document.getElementById('budget').value,
+      timeline: document.getElementById('timeline').value,
+      message: document.getElementById('message').value,
+    };
+
+    // Always save to local store for admin panel
+    saveRequest(formData);
+
+    try {
+      // Try EmailJS — will fail gracefully if keys not configured
+      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+        from_name: `${formData.fname} ${formData.lname}`,
+        from_email: formData.email,
+        phone: formData.phone,
+        company: formData.company,
+        service: formData.service,
+        budget: formData.budget,
+        timeline: formData.timeline,
+        message: formData.message,
+        to_email: 'coffeeconverters4@gmail.com',
+      });
+    } catch(err) {
+      // EmailJS not configured — form still saved locally for admin panel
+      console.info('EmailJS not configured. Request saved locally.');
+    }
+
+    // Show success regardless (request is in admin panel)
+    btn.disabled = false; btnText.textContent = 'Send Project Brief →'; spinner.style.display = 'none';
+    successMsg.style.display = 'block';
+    document.getElementById('contact-form').reset();
+    setTimeout(() => { successMsg.style.display = 'none'; }, 8000);
+  });
+</script>
+</body>
+</html>

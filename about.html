@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About — Coffee Converters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --white: #ffffff;
+      --off-white: #f7f6f3;
+      --warm-grey: #ede9e3;
+      --light-grey: #d8d4cd;
+      --mid-grey: #9a9490;
+      --charcoal: #2a2826;
+      --near-black: #1a1816;
+      --gold: #c8a96e;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--charcoal); overflow-x: hidden; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(255,255,255,0.85); backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(0,0,0,0.06); transition: all 0.3s ease;
+    }
+    nav.scrolled { padding: 0.8rem 4rem; box-shadow: 0 2px 24px rgba(0,0,0,0.07); }
+    .nav-logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+    .nav-logo img { height: 38px; }
+    .nav-logo-text { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem; letter-spacing: 0.04em; color: var(--near-black); text-transform: uppercase; line-height: 1.1; }
+    .nav-logo-text span { display: block; font-weight: 400; font-size: 0.6rem; letter-spacing: 0.18em; color: var(--mid-grey); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { text-decoration: none; font-size: 0.85rem; font-weight: 500; color: var(--charcoal); letter-spacing: 0.06em; text-transform: uppercase; position: relative; padding-bottom: 2px; }
+    .nav-links a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1.5px; background: var(--gold); transition: width 0.3s ease; }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+    .nav-cta { background: var(--near-black); color: var(--white) !important; padding: 0.55rem 1.4rem; border-radius: 2px; font-size: 0.78rem !important; letter-spacing: 0.1em !important; }
+    .nav-cta::after { display: none !important; }
+
+    /* PAGE HERO */
+    .page-hero {
+      padding: 12rem 4rem 6rem;
+      background: var(--off-white);
+      position: relative; overflow: hidden;
+    }
+    .page-hero-bg {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image: linear-gradient(rgba(0,0,0,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.025) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .eyebrow { font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.7rem; }
+    .eyebrow::before { content:''; width: 28px; height: 1px; background: var(--gold); }
+    .page-hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(2.8rem, 6vw, 5.5rem); font-weight: 800; line-height: 1.0; color: var(--near-black); letter-spacing: -0.02em; max-width: 700px; }
+    .page-hero h1 em { font-style: normal; color: transparent; -webkit-text-stroke: 1.5px var(--near-black); }
+    .page-hero-sub { margin-top: 1.6rem; max-width: 520px; font-size: 1.05rem; line-height: 1.75; color: var(--mid-grey); font-weight: 300; }
+
+    /* ABOUT BODY */
+    section { padding: 6rem 4rem; }
+    .section-label { font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.7rem; }
+    .section-label::before { content:''; width: 28px; height: 1px; background: var(--gold); }
+    .section-title { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; color: var(--near-black); line-height: 1.05; letter-spacing: -0.02em; }
+
+    /* STUDIO STORY */
+    #story { background: var(--white); }
+    .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; margin-top: 4rem; }
+    .story-text p { font-size: 1rem; line-height: 1.8; color: var(--mid-grey); font-weight: 300; margin-bottom: 1.4rem; }
+    .story-text p strong { color: var(--charcoal); font-weight: 500; }
+    .story-visual { position: relative; }
+    .story-stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5px; background: var(--light-grey); }
+    .story-stat { background: var(--off-white); padding: 2.5rem 2rem; }
+    .story-stat-num { font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 800; color: var(--near-black); letter-spacing: -0.03em; line-height: 1; }
+    .story-stat-num span { color: var(--gold); }
+    .story-stat-label { font-size: 0.82rem; color: var(--mid-grey); margin-top: 0.4rem; }
+
+    /* TEAM */
+    #team { background: var(--off-white); }
+    .team-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: end; margin-bottom: 4rem; }
+    .team-sub { font-size: 1rem; line-height: 1.75; color: var(--mid-grey); font-weight: 300; }
+
+    .team-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+
+    .team-card {
+      background: var(--white); border-radius: 6px; overflow: hidden;
+      border: 1px solid var(--warm-grey);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .team-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.09); }
+
+    .team-photo {
+      aspect-ratio: 4/3; background: var(--warm-grey);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .photo-placeholder {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 0.6rem; color: var(--mid-grey);
+    }
+    .photo-placeholder svg { width: 20px; height: 20px; opacity: 0.4; }
+    .photo-placeholder span { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.5; }
+
+    /* Photo upload area styling */
+    .photo-upload-hint {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: rgba(26,24,22,0.7); color: var(--white);
+      padding: 0.5rem; text-align: center;
+      font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+    }
+
+    .team-info { padding: 1.8rem 2rem 2rem; }
+    .team-info h3 { font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 800; color: var(--near-black); margin-bottom: 0.3rem; }
+    .team-role { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 1rem; }
+    .team-bio { font-size: 0.88rem; line-height: 1.75; color: var(--mid-grey); font-weight: 300; margin-bottom: 1.5rem; }
+
+    .team-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag { font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.3rem 0.7rem; border-radius: 20px; border: 1px solid var(--light-grey); color: var(--mid-grey); }
+
+    /* VALUES */
+    #values { background: var(--near-black); }
+    #values .section-label { color: var(--gold); }
+    #values .section-title { color: var(--white); max-width: 500px; }
+
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; background: rgba(255,255,255,0.06); margin-top: 4rem; }
+    .value-card { background: var(--near-black); padding: 2.8rem 2.4rem; transition: background 0.25s; }
+    .value-card:hover { background: #252220; }
+    .value-num { font-family: 'Syne', sans-serif; font-size: 0.62rem; letter-spacing: 0.18em; color: rgba(255,255,255,0.15); font-weight: 700; margin-bottom: 1.5rem; }
+    .value-card h3 { font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 700; color: var(--white); margin-bottom: 0.8rem; }
+    .value-card p { font-size: 0.88rem; line-height: 1.72; color: rgba(255,255,255,0.42); font-weight: 300; }
+
+    /* PROCESS */
+    #process { background: var(--white); }
+    .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 4rem; position: relative; }
+    .process-steps::before { content: ''; position: absolute; top: 2.2rem; left: 10%; right: 10%; height: 1px; background: var(--light-grey); z-index: 0; }
+    .process-step { text-align: center; padding: 0 1.5rem; position: relative; z-index: 1; }
+    .step-num {
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 1.5px solid var(--light-grey); background: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif; font-size: 0.78rem; font-weight: 700;
+      color: var(--near-black); margin: 0 auto 1.5rem;
+      transition: background 0.25s, border-color 0.25s;
+    }
+    .process-step:hover .step-num { background: var(--near-black); color: var(--white); border-color: var(--near-black); }
+    .process-step h4 { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; color: var(--near-black); margin-bottom: 0.6rem; }
+    .process-step p { font-size: 0.83rem; line-height: 1.65; color: var(--mid-grey); font-weight: 300; }
+
+    /* CTA */
+    #about-cta {
+      background: var(--off-white); text-align: center; padding: 6rem 4rem;
+    }
+    #about-cta h2 { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 4vw, 3.4rem); font-weight: 800; color: var(--near-black); letter-spacing: -0.02em; margin-bottom: 1rem; }
+    #about-cta p { color: var(--mid-grey); font-size: 1rem; margin-bottom: 2.5rem; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--near-black); color: var(--white); padding: 0.9rem 2rem; border-radius: 2px; font-family: 'Syne', sans-serif; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: all 0.25s ease; border: 1.5px solid var(--near-black); }
+    .btn-primary:hover { background: var(--white); color: var(--near-black); }
+
+    /* FOOTER */
+    footer { background: var(--near-black); color: rgba(255,255,255,0.4); padding: 2.5rem 4rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    footer .f-logo { font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 800; color: rgba(255,255,255,0.7); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
+    footer .f-copy { font-size: 0.75rem; }
+    footer .f-links { display: flex; gap: 1.8rem; }
+    footer .f-links a { text-decoration: none; color: rgba(255,255,255,0.4); font-size: 0.75rem; transition: color 0.2s; }
+    footer .f-links a:hover { color: var(--gold); }
+
+    /* ANIMATIONS */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1024px) { nav, section, footer, .page-hero { padding-left: 2rem; padding-right: 2rem; } .story-grid, .team-intro { grid-template-columns: 1fr; gap: 2.5rem; } .values-grid, .process-steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 768px) { .nav-links { display: none; } .team-grid { grid-template-columns: 1fr; } .process-steps::before { display: none; } .values-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<nav id="main-nav">
+  <a href="index.html" class="nav-logo">
+    <img src="logo.png" alt="Coffee Converters"/>
+    <div class="nav-logo-text">Coffee Converters<span>Digital Studio</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="contact.html" class="nav-cta">Start a project →</a></li>
+  </ul>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="eyebrow">Our Story</div>
+  <h1>Two students.<br/><em>One studio.</em></h1>
+  <p class="page-hero-sub">Coffee Converters was born out of a shared obsession — building digital things that actually work, actually look good, and actually grow businesses.</p>
+</div>
+
+<!-- STORY -->
+<section id="story">
+  <div class="section-label">Who We Are</div>
+  <h2 class="section-title">A boutique studio that punches above its weight</h2>
+
+  <div class="story-grid">
+    <div class="story-text reveal">
+      <p>We're <strong>Dhimaan Dutta</strong> and <strong>Rishabh Jain</strong> — highly motivated students and self-taught developers who turned a shared passion for clean code and great design into Coffee Converters.</p>
+      <p>We started Coffee Converters because we were frustrated by the same thing: businesses paying too much for too little, or getting cookie-cutter templates dressed up as custom work. We wanted to do it differently.</p>
+      <p>Every project we take on is treated as if it's our own product. We care about <strong>performance, aesthetics, and results</strong> — not just shipping something and moving on.</p>
+      <p>The name? Coffee is what runs most late-night build sessions. Converters is what we do — we convert visitors into customers, ideas into products, and briefs into reality.</p>
+    </div>
+    <div class="story-visual reveal">
+      <div class="story-stat-grid">
+        <div class="story-stat">
+          <div class="story-stat-num">10<span>+</span></div>
+          <div class="story-stat-label">Projects delivered</div>
+        </div>
+        <div class="story-stat">
+          <div class="story-stat-num">₹<span>30K</span></div>
+          <div class="story-stat-label">Starting price</div>
+        </div>
+        <div class="story-stat">
+          <div class="story-stat-num">2<span>wk</span></div>
+          <div class="story-stat-label">Avg. starter turnaround</div>
+        </div>
+        <div class="story-stat">
+          <div class="story-stat-num">100<span>%</span></div>
+          <div class="story-stat-label">Client satisfaction goal</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="team-intro reveal">
+    <div>
+      <div class="section-label">The Team</div>
+      <h2 class="section-title">The people behind the pixels</h2>
+    </div>
+    <p class="team-sub">A two-person powerhouse combining design intuition and engineering precision. Small team, high standards.</p>
+  </div>
+
+  <div class="team-grid reveal">
+    <!-- Dhimaan -->
+    <div class="team-card">
+      <div class="team-photo">
+        <div class="photo-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <span>Dhimaan's Photo</span>
+        </div>
+        <div class="photo-upload-hint">
+    <img src="dhimaan.png" alt="Your Photo" />
+</div>
+      </div>
+      <div class="team-info">
+        <h3>Dhimaan Dutta</h3>
+        <div class="team-role">Co-Founder · Lead Developer</div>
+        <p class="team-bio">
+          A highly motivated engineering student with a sharp eye for systems architecture and frontend craft. Dhimaan drives the technical direction at Coffee Converters — writing clean, performant code and obsessing over the last 5% of polish that makes a product feel truly finished.
+        </p>
+        <p class="team-bio">
+          When he's not building, he's learning — constantly exploring new frameworks, design patterns, and whatever's pushing the web forward.
+        </p>
+        <div class="team-tags">
+          <span class="tag">React</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">Next.js</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">UI Architecture</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rishabh -->
+    <div class="team-card">
+      <div class="team-photo">
+        <div class="photo-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <span>Rishabh's Photo</span>
+        </div>
+        <div class="photo-upload-hint">Replace with your photo</div>
+      </div>
+      <div class="team-info">
+        <h3>Rishabh Jain</h3>
+        <div class="team-role">Co-Founder · Design & Strategy</div>
+        <p class="team-bio">
+          A creatively-driven student who combines design thinking with business strategy. Rishabh leads the visual and UX direction at Coffee Converters — turning briefs into beautifully crafted experiences that don't just look good but actually convert.
+        </p>
+        <p class="team-bio">
+          He's passionate about the intersection of psychology and design — understanding why people click, scroll, and trust — and bringing that insight to every project.
+        </p>
+        <div class="team-tags">
+          <span class="tag">UI/UX Design</span>
+          <span class="tag">Figma</span>
+          <span class="tag">Brand Strategy</span>
+          <span class="tag">CSS / Motion</span>
+          <span class="tag">Conversion Design</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section id="values">
+  <div class="section-label">Our Values</div>
+  <h2 class="section-title">What guides every decision we make</h2>
+
+  <div class="values-grid reveal">
+    <div class="value-card">
+      <div class="value-num">01</div>
+      <h3>Honest Work</h3>
+      <p>No smoke and mirrors. We tell clients what's possible, what's realistic, and what something actually costs. Trust is our most valuable product.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-num">02</div>
+      <h3>Design Intentionality</h3>
+      <p>Every colour, font, and spacing choice has a reason. We don't do arbitrary aesthetics — we do design that serves a purpose.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-num">03</div>
+      <h3>Performance First</h3>
+      <p>Beautiful and fast aren't opposites. We build sites that score well on Core Web Vitals and feel instant on any connection.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-num">04</div>
+      <h3>Continuous Learning</h3>
+      <p>We're students — by nature and by choice. We stay current so our clients always get work built with what's relevant, not what we learned years ago.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-num">05</div>
+      <h3>Long-Term Thinking</h3>
+      <p>We build for scale and maintainability. A site we launch should still be easy to work with two years from now — for you or anyone else.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-num">06</div>
+      <h3>Accessible by Default</h3>
+      <p>Good web work is accessible web work. We don't treat accessibility as a checkbox — we treat it as a baseline standard in everything we build.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-label">How We Work</div>
+  <h2 class="section-title reveal">Our process, from brief to launch</h2>
+
+  <div class="process-steps reveal">
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <h4>Discovery</h4>
+      <p>We learn your business, goals, and audience. A proper brief prevents expensive mistakes down the line.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <h4>Design</h4>
+      <p>Wireframes, then high-fidelity mockups. You see it before a line of code is written.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <h4>Build</h4>
+      <p>Clean, fast, accessible code. We send progress updates so there are no surprises at handoff.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">04</div>
+      <h4>Launch</h4>
+      <p>Deployment, testing, and walkthrough. You're fully in control from day one.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="about-cta">
+  <h2 class="reveal">Let's build something together.</h2>
+  <p class="reveal">Tell us about your project and we'll get back to you within a few hours.</p>
+  <a href="contact.html" class="btn-primary reveal">Start a conversation →</a>
+</section>
+
+<footer>
+  <a href="index.html" class="f-logo">Coffee Converters</a>
+  <div class="f-copy">© 2025 Coffee Converters. All rights reserved.</div>
+  <div class="f-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 60); });
+  const io = new IntersectionObserver((entries) => { entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }}); }, {threshold: 0.1});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

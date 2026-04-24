@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Coffee Converters — We Build. You Grow.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --white: #ffffff;
+      --off-white: #f7f6f3;
+      --warm-grey: #ede9e3;
+      --light-grey: #d8d4cd;
+      --mid-grey: #9a9490;
+      --charcoal: #2a2826;
+      --near-black: #1a1816;
+      --accent: #1a1816;
+      --coffee: #3d2b1f;
+      --gold: #c8a96e;
+      --red-dot: #c0392b;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      transition: all 0.3s ease;
+    }
+
+    nav.scrolled { padding: 0.8rem 4rem; box-shadow: 0 2px 24px rgba(0,0,0,0.07); }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 0.75rem; text-decoration: none;
+    }
+    .nav-logo img { height: 38px; width: auto; }
+    .nav-logo-text {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1rem; letter-spacing: 0.04em;
+      color: var(--near-black); text-transform: uppercase;
+      line-height: 1.1;
+    }
+    .nav-logo-text span { display: block; font-weight: 400; font-size: 0.6rem; letter-spacing: 0.18em; color: var(--mid-grey); }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; font-size: 0.85rem; font-weight: 500;
+      color: var(--charcoal); letter-spacing: 0.06em; text-transform: uppercase;
+      position: relative; padding-bottom: 2px;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1.5px;
+      background: var(--gold); transition: width 0.3s ease;
+    }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+    .nav-cta {
+      background: var(--near-black); color: var(--white) !important;
+      padding: 0.55rem 1.4rem; border-radius: 2px;
+      font-size: 0.78rem !important; letter-spacing: 0.1em !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: var(--charcoal); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--white);
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 0 4rem;
+      position: relative; overflow: hidden;
+    }
+
+    .hero-bg-grid {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.6;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold); font-weight: 500; margin-bottom: 1.4rem;
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .hero-eyebrow::before {
+      content: ''; width: 36px; height: 1px; background: var(--gold);
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3.2rem, 7vw, 6.8rem);
+      font-weight: 800; line-height: 1.0;
+      color: var(--near-black);
+      letter-spacing: -0.02em;
+      max-width: 820px;
+    }
+
+    .hero h1 em {
+      font-style: normal; color: transparent;
+      -webkit-text-stroke: 1.5px var(--near-black);
+    }
+
+    .hero-sub {
+      margin-top: 2rem; max-width: 480px;
+      font-size: 1.05rem; line-height: 1.75; color: var(--mid-grey);
+      font-weight: 300;
+    }
+
+    .hero-actions {
+      margin-top: 2.8rem; display: flex; gap: 1rem; align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--near-black); color: var(--white);
+      padding: 0.9rem 2rem; border-radius: 2px;
+      font-family: 'Syne', sans-serif; font-size: 0.82rem;
+      font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none; transition: all 0.25s ease;
+      border: 1.5px solid var(--near-black);
+    }
+    .btn-primary:hover {
+      background: var(--white); color: var(--near-black);
+    }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: transparent; color: var(--charcoal);
+      padding: 0.9rem 2rem; border-radius: 2px;
+      font-family: 'Syne', sans-serif; font-size: 0.82rem;
+      font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none; transition: all 0.25s ease;
+      border: 1.5px solid var(--light-grey);
+    }
+    .btn-ghost:hover { border-color: var(--charcoal); }
+
+    /* floating badge */
+    .hero-badge {
+      position: absolute; right: 6rem; bottom: 8rem;
+      width: 140px; height: 140px;
+      border: 1px solid var(--light-grey); border-radius: 50%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; animation: spin-badge 18s linear infinite;
+    }
+    .hero-badge-inner { text-align: center; }
+    .hero-badge-inner strong {
+      font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800;
+      display: block; color: var(--near-black);
+    }
+    .hero-badge-inner span {
+      font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--mid-grey); line-height: 1.4;
+    }
+
+    @keyframes spin-badge { to { transform: rotate(360deg); } }
+
+    /* scroll indicator */
+    .scroll-hint {
+      position: absolute; bottom: 2.5rem; left: 4rem;
+      display: flex; align-items: center; gap: 0.7rem;
+      font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--mid-grey); animation: fade-bob 2.5s ease-in-out infinite;
+    }
+    .scroll-hint svg { width: 18px; opacity: 0.5; }
+    @keyframes fade-bob {
+      0%, 100% { opacity: 0.5; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(4px); }
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-strip {
+      background: var(--near-black); padding: 0.85rem 0; overflow: hidden;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .marquee-track {
+      display: flex; white-space: nowrap;
+      animation: marquee 28s linear infinite;
+    }
+    .marquee-item {
+      flex-shrink: 0; padding: 0 2.5rem;
+      font-family: 'Syne', sans-serif; font-size: 0.7rem;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold);
+      display: flex; align-items: center; gap: 2.5rem;
+    }
+    .marquee-dot { width: 4px; height: 4px; background: var(--gold); border-radius: 50%; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 7rem 4rem; }
+    .section-label {
+      font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold); font-weight: 600; margin-bottom: 1rem;
+      display: flex; align-items: center; gap: 0.7rem;
+    }
+    .section-label::before { content:''; width: 28px; height: 1px; background: var(--gold); }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      font-weight: 800; color: var(--near-black);
+      line-height: 1.05; letter-spacing: -0.02em;
+      max-width: 640px;
+    }
+
+    /* ── SERVICES ── */
+    #services { background: var(--off-white); }
+
+    .services-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 4rem; flex-wrap: wrap; gap: 1.5rem;
+    }
+
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px;
+      background: var(--light-grey);
+    }
+
+    .service-card {
+      background: var(--off-white); padding: 2.8rem 2.4rem;
+      transition: background 0.3s ease;
+      position: relative; overflow: hidden;
+    }
+    .service-card:hover { background: var(--white); }
+
+    .service-num {
+      font-family: 'Syne', sans-serif; font-size: 0.65rem;
+      letter-spacing: 0.18em; color: var(--light-grey); font-weight: 700;
+      margin-bottom: 2rem;
+    }
+
+    .service-icon {
+      width: 40px; height: 40px; margin-bottom: 1.4rem;
+      color: var(--near-black);
+    }
+
+    .service-card h3 {
+      font-family: 'Syne', sans-serif; font-size: 1.15rem;
+      font-weight: 700; color: var(--near-black); margin-bottom: 0.8rem;
+      letter-spacing: -0.01em;
+    }
+
+    .service-card p {
+      font-size: 0.9rem; line-height: 1.7; color: var(--mid-grey); font-weight: 300;
+    }
+
+    .service-card .service-arrow {
+      position: absolute; bottom: 2.4rem; right: 2.4rem;
+      width: 32px; height: 32px; border: 1px solid var(--light-grey); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem; color: var(--mid-grey);
+      opacity: 0; transform: translateY(6px); transition: all 0.3s ease;
+    }
+    .service-card:hover .service-arrow { opacity: 1; transform: translateY(0); }
+
+    /* ── WORK / PROTOTYPES ── */
+    #work { background: var(--white); }
+
+    .work-intro {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+      align-items: end; margin-bottom: 4rem;
+    }
+
+    .work-subtitle {
+      font-size: 1rem; line-height: 1.75; color: var(--mid-grey);
+      font-weight: 300; max-width: 400px;
+    }
+
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;
+    }
+
+    .project-card {
+      border-radius: 6px; overflow: hidden;
+      border: 1px solid var(--warm-grey);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      text-decoration: none; color: inherit;
+      display: block;
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.1);
+    }
+
+    .project-thumb {
+      aspect-ratio: 16/9; background: var(--warm-grey);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+
+    .project-thumb-inner {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif; font-size: 0.7rem;
+      letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid-grey);
+    }
+
+    /* mock browser chrome */
+    .mock-browser {
+      width: 90%; background: var(--white);
+      border-radius: 6px 6px 0 0;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+      overflow: hidden; transform: perspective(600px) rotateX(3deg);
+    }
+    .mock-browser-bar {
+      background: #f0efec; padding: 0.5rem 0.7rem;
+      display: flex; align-items: center; gap: 0.35rem;
+    }
+    .mock-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .d1 { background: #ff5f57; }
+    .d2 { background: #ffbd2e; }
+    .d3 { background: #28c840; }
+    .mock-url {
+      flex: 1; background: #e5e4e0; border-radius: 3px;
+      padding: 0.18rem 0.6rem; font-size: 0.58rem;
+      color: var(--mid-grey); margin-left: 0.5rem; letter-spacing: 0.04em;
+    }
+
+    .mock-body {
+      padding: 0.8rem; background: var(--white);
+    }
+    .mock-hero-bar { height: 10px; background: var(--warm-grey); border-radius: 2px; margin-bottom: 0.4rem; }
+    .mock-hero-bar.w80 { width: 80%; }
+    .mock-hero-bar.w60 { width: 60%; height: 7px; }
+    .mock-hero-bar.w40 { width: 40%; height: 7px; background: var(--near-black); }
+    .mock-content-row { display: flex; gap: 0.4rem; margin-top: 0.6rem; }
+    .mock-block { height: 32px; background: var(--warm-grey); border-radius: 2px; flex: 1; }
+    .mock-block.dark { background: var(--charcoal); }
+
+    /* project meta */
+    .project-meta {
+      padding: 1.4rem 1.6rem;
+      display: flex; justify-content: space-between; align-items: flex-start;
+    }
+    .project-meta h4 {
+      font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700;
+      color: var(--near-black); margin-bottom: 0.25rem;
+    }
+    .project-meta p { font-size: 0.8rem; color: var(--mid-grey); }
+    .project-badge {
+      font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase;
+      background: var(--warm-grey); color: var(--mid-grey);
+      padding: 0.3rem 0.7rem; border-radius: 20px; white-space: nowrap;
+    }
+    .project-badge.live { background: #e6f4ea; color: #2e7d32; }
+
+    /* ── PRICING STRIP ── */
+    #pricing {
+      background: var(--near-black); color: var(--white);
+    }
+
+    #pricing .section-label { color: var(--gold); }
+    #pricing .section-title { color: var(--white); }
+
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px; background: rgba(255,255,255,0.08);
+      margin-top: 3.5rem;
+    }
+
+    .price-card {
+      background: var(--near-black); padding: 2.8rem 2.4rem;
+      transition: background 0.25s ease; position: relative;
+    }
+    .price-card.featured { background: #242220; }
+    .price-card:hover { background: #232120; }
+
+    .price-featured-label {
+      font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--gold); font-weight: 600; margin-bottom: 1rem;
+    }
+
+    .price-name {
+      font-family: 'Syne', sans-serif; font-size: 1.4rem;
+      font-weight: 700; color: var(--white); margin-bottom: 0.5rem;
+    }
+
+    .price-desc { font-size: 0.85rem; color: rgba(255,255,255,0.4); margin-bottom: 2rem; }
+
+    .price-amount {
+      display: flex; align-items: baseline; gap: 0.3rem; margin-bottom: 0.5rem;
+    }
+    .price-currency { font-size: 1.2rem; color: var(--gold); font-weight: 500; }
+    .price-num {
+      font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 800;
+      color: var(--white); letter-spacing: -0.03em;
+    }
+    .price-period { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+    .price-equiv { font-size: 0.78rem; color: rgba(255,255,255,0.3); margin-bottom: 2rem; }
+
+    .price-features { list-style: none; margin-bottom: 2.4rem; }
+    .price-features li {
+      font-size: 0.85rem; color: rgba(255,255,255,0.65);
+      padding: 0.55rem 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .price-features li::before { content: '—'; color: var(--gold); font-size: 0.7rem; }
+
+    .price-btn {
+      display: block; text-align: center;
+      padding: 0.85rem; border: 1.5px solid rgba(255,255,255,0.15);
+      border-radius: 2px; text-decoration: none;
+      font-family: 'Syne', sans-serif; font-size: 0.78rem;
+      font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--white); transition: all 0.25s ease;
+    }
+    .price-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .price-btn.gold { background: var(--gold); border-color: var(--gold); color: var(--near-black); }
+    .price-btn.gold:hover { background: transparent; color: var(--gold); }
+
+    /* ── CONTACT STRIP ── */
+    #contact-strip {
+      background: var(--off-white);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 2rem;
+    }
+
+    .contact-info h2 {
+      font-family: 'Syne', sans-serif; font-size: clamp(1.6rem, 3vw, 2.6rem);
+      font-weight: 800; color: var(--near-black); letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+    }
+    .contact-info p { font-size: 0.95rem; color: var(--mid-grey); }
+
+    .contact-channels { display: flex; flex-direction: column; gap: 0.9rem; }
+    .contact-channel {
+      display: flex; align-items: center; gap: 1rem;
+      text-decoration: none; padding: 1rem 1.5rem;
+      border: 1px solid var(--light-grey); border-radius: 4px;
+      background: var(--white); transition: all 0.25s ease;
+      min-width: 280px;
+    }
+    .contact-channel:hover { border-color: var(--charcoal); box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+
+    .channel-icon {
+      width: 36px; height: 36px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .channel-wa { background: #25d366; }
+    .channel-mail { background: var(--near-black); }
+    .channel-icon svg { width: 18px; height: 18px; color: white; }
+
+    .channel-text strong {
+      display: block; font-size: 0.8rem; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--near-black); font-weight: 600;
+    }
+    .channel-text span { font-size: 0.82rem; color: var(--mid-grey); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--near-black); color: rgba(255,255,255,0.4);
+      padding: 2.5rem 4rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+
+    footer .f-logo {
+      font-family: 'Syne', sans-serif; font-size: 0.85rem;
+      font-weight: 800; color: rgba(255,255,255,0.7); letter-spacing: 0.08em;
+      text-transform: uppercase; text-decoration: none;
+    }
+
+    footer .f-copy { font-size: 0.75rem; }
+    footer .f-links { display: flex; gap: 1.8rem; }
+    footer .f-links a {
+      text-decoration: none; color: rgba(255,255,255,0.4); font-size: 0.75rem;
+      transition: color 0.2s;
+    }
+    footer .f-links a:hover { color: var(--gold); }
+
+    /* ── ANIMATIONS ── */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      nav, section, footer, #contact-strip { padding-left: 2rem; padding-right: 2rem; }
+      .hero { padding: 0 2rem; }
+      .services-grid, .pricing-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero h1 { font-size: 2.8rem; }
+      .hero-badge { display: none; }
+      .services-grid, .projects-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .work-intro { grid-template-columns: 1fr; gap: 1.5rem; }
+      #contact-strip { flex-direction: column; }
+      footer { flex-direction: column; text-align: center; gap: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="index.html" class="nav-logo">
+    <img src="logo.png" alt="Coffee Converters Logo"/>
+    <div class="nav-logo-text">Coffee Converters<span>Digital Studio</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="contact.html" class="nav-cta">Start a project →</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-grid"></div>
+
+  <div class="hero-eyebrow">Creative Digital Studio · Est. 2024</div>
+
+  <h1 class="reveal">We build things<br/><em>worth clicking.</em></h1>
+
+  <p class="hero-sub reveal" style="transition-delay:0.15s">
+    Coffee Converters crafts fast, beautiful, conversion-focused websites — from ₹30K starter sites to fully custom digital products. Brewed with intention.
+  </p>
+
+  <div class="hero-actions reveal" style="transition-delay:0.28s">
+    <a href="contact.html" class="btn-primary">Start Your Project ↗</a>
+    <a href="#work" class="btn-ghost">See Our Work</a>
+  </div>
+
+  <div class="hero-badge">
+    <div class="hero-badge-inner">
+      <strong>2+</strong>
+      <span>Years<br/>Building</span>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <div class="marquee-item">Web Design <span class="marquee-dot"></span> Landing Pages <span class="marquee-dot"></span> E-Commerce <span class="marquee-dot"></span> UI/UX <span class="marquee-dot"></span> Branding <span class="marquee-dot"></span> Web Apps <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Web Design <span class="marquee-dot"></span> Landing Pages <span class="marquee-dot"></span> E-Commerce <span class="marquee-dot"></span> UI/UX <span class="marquee-dot"></span> Branding <span class="marquee-dot"></span> Web Apps <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Web Design <span class="marquee-dot"></span> Landing Pages <span class="marquee-dot"></span> E-Commerce <span class="marquee-dot"></span> UI/UX <span class="marquee-dot"></span> Branding <span class="marquee-dot"></span> Web Apps <span class="marquee-dot"></span></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header">
+    <div>
+      <div class="section-label">What We Do</div>
+      <h2 class="section-title">Services built for results</h2>
+    </div>
+    <a href="contact.html" class="btn-ghost">All services →</a>
+  </div>
+
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+      <h3>Landing Pages</h3>
+      <p>High-converting, mobile-first landing pages designed to turn visitors into customers. Speed-optimised and built to rank.</p>
+      <div class="service-arrow">↗</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10A15.3 15.3 0 0 1 12 2z"/></svg>
+      <h3>Full Websites</h3>
+      <p>Multi-page business sites with CMS, SEO foundations, and custom design systems. Scalable from day one.</p>
+      <div class="service-arrow">↗</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+      <h3>E-Commerce</h3>
+      <p>Custom storefronts with smooth checkout flows, product pages, and integration with major payment gateways.</p>
+      <div class="service-arrow">↗</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      <h3>UI/UX Design</h3>
+      <p>Wireframes, prototypes, and design systems. We research your users and design experiences they actually enjoy.</p>
+      <div class="service-arrow">↗</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      <h3>Web Applications</h3>
+      <p>Dashboards, portals, and custom tools. We handle full-stack development when your business needs something beyond a website.</p>
+      <div class="service-arrow">↗</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <h3>Maintenance & Support</h3>
+      <p>Ongoing retainers for updates, performance monitoring, and iterative improvements. We stay invested in your growth.</p>
+      <div class="service-arrow">↗</div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="work-intro reveal">
+    <div>
+      <div class="section-label">Our Work</div>
+      <h2 class="section-title">Sample prototypes & live builds</h2>
+    </div>
+    <p class="work-subtitle">
+      From concept to launch, every project is built with attention to performance, aesthetics, and the results that matter most to our clients.
+    </p>
+  </div>
+
+  <div class="projects-grid reveal">
+   
+    <!-- Project 2 -->
+    <a href="https://medicare-y30q.onrender.com/" class="project-card">
+      <div class="project-thumb">
+        <div class="project-thumb-inner" style="flex-direction:column; background: linear-gradient(135deg, #f7f6f3 0%, #ede9e3 100%);">
+          <div class="mock-browser" style="width:82%">
+            <div class="mock-browser-bar">
+              <div class="mock-dot d1"></div><div class="mock-dot d2"></div><div class="mock-dot d3"></div>
+              <div class="mock-url">saas-dashboard.io</div>
+            </div>
+            <div class="mock-body" style="background:#1a1816">
+              <div class="mock-hero-bar w60" style="background:#3a3632"></div>
+              <div class="mock-content-row">
+                <div class="mock-block dark"></div>
+                <div class="mock-block" style="background:#c8a96e"></div>
+                <div class="mock-block dark"></div>
+              </div>
+              <div class="mock-content-row">
+                <div class="mock-block dark" style="height:20px"></div>
+                <div class="mock-block dark" style="height:20px"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="project-meta">
+        <div>
+          <h4>Healthcare & Clinic</h4>
+          <p>Analytics · React + TypeScript</p>
+        </div>
+        <div class="project-badge">Prototype</div>
+      </div>
+    </a>
+
+    <!-- Project 3 -->
+    <a href="https://bakery-1x58.onrender.com/" class="project-card">
+      <div class="project-thumb">
+        <div class="project-thumb-inner" style="flex-direction:column; background: linear-gradient(135deg, #e8f4f0 0%, #d0ece4 100%);">
+          <div class="mock-browser" style="width:82%">
+            <div class="mock-browser-bar">
+              <div class="mock-dot d1"></div><div class="mock-dot d2"></div><div class="mock-dot d3"></div>
+              <div class="mock-url">restaurant-menu.co</div>
+            </div>
+            <div class="mock-body">
+              <div class="mock-hero-bar w80" style="background:#2e7d32; height:14px; border-radius:4px"></div>
+              <div class="mock-hero-bar w60" style="margin-top:0.3rem"></div>
+              <div class="mock-content-row">
+                <div class="mock-block" style="height:40px; border-radius:4px"></div>
+                <div class="mock-block" style="height:40px; border-radius:4px"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="project-meta">
+        <div>
+          <h4>Restaurant & Bakery Site</h4>
+          <p>F&B · HTML/CSS/JS · Fully Responsive</p>
+        </div>
+        <div class="project-badge">Prototype</div>
+      </div>
+    </a>
+
+    <!-- Project 4 -->
+    <a href="https://dhimaans-portfolio.onrender.com/" class="project-card">
+      <div class="project-thumb">
+        <div class="project-thumb-inner" style="flex-direction:column; background: linear-gradient(135deg, #f0f4ff 0%, #e0e8ff 100%);">
+          <div class="mock-browser" style="width:82%">
+            <div class="mock-browser-bar">
+              <div class="mock-dot d1"></div><div class="mock-dot d2"></div><div class="mock-dot d3"></div>
+              <div class="mock-url">link</div>
+            </div>
+            <div class="mock-body">
+              <div style="display:flex; gap:0.4rem; margin-bottom:0.4rem">
+                <div style="width:32px; height:32px; border-radius:50%; background: #1a1816"></div>
+                <div style="flex:1">
+                  <div class="mock-hero-bar w80" style="height:6px; margin-bottom:3px"></div>
+                  <div class="mock-hero-bar w60" style="height:5px"></div>
+                </div>
+              </div>
+              <div class="mock-content-row">
+                <div class="mock-block" style="height:28px; background:#1a1816"></div>
+                <div class="mock-block" style="height:28px"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="project-meta">
+        <div>
+          <h4>Creative Portfolio</h4>
+          <p>Personal Brand · Next.js + Framer</p>
+        </div>
+        <div class="project-badge">Prototype</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-label">Transparent Pricing</div>
+  <h2 class="section-title">Honest packages.<br/>No surprises.</h2>
+  <p style="color:rgba(255,255,255,0.4); margin-top:0.8rem; font-size:0.9rem">
+    All prices in INR. International equivalents shown. Custom quotes available for complex projects.
+  </p>
+
+  <div class="pricing-grid reveal">
+    <!-- Starter -->
+    <div class="price-card">
+      <div class="price-name">Starter</div>
+      <div class="price-desc">Perfect for first-time businesses and personal brands.</div>
+      <div class="price-amount">
+        <span class="price-currency">₹</span>
+        <span class="price-num">30K</span>
+      </div>
+      <div class="price-equiv">≈ $360 USD · £280 GBP · €330 EUR</div>
+      <ul class="price-features">
+        <li>Up to 3 pages</li>
+        <li>Mobile-responsive design</li>
+        <li>Contact form integration</li>
+        <li>Basic SEO setup</li>
+        <li>1 revision round</li>
+        <li>2-week delivery</li>
+      </ul>
+      <a href="contact.html" class="price-btn">Get Started →</a>
+    </div>
+
+    <!-- Pro -->
+    <div class="price-card featured">
+      <div class="price-featured-label">★ Most Popular</div>
+      <div class="price-name">Growth</div>
+      <div class="price-desc">For growing businesses that need a proper digital presence.</div>
+      <div class="price-amount">
+        <span class="price-currency">₹</span>
+        <span class="price-num">65K</span>
+      </div>
+      <div class="price-equiv">≈ $780 USD · £615 GBP · €720 EUR</div>
+      <ul class="price-features">
+        <li>Up to 8 pages + CMS</li>
+        <li>Custom UI/UX design</li>
+        <li>E-commerce ready</li>
+        <li>SEO & performance optimisation</li>
+        <li>3 revision rounds</li>
+        <li>4-week delivery</li>
+      </ul>
+      <a href="contact.html" class="price-btn gold">Get Started →</a>
+    </div>
+
+    <!-- Custom -->
+    <div class="price-card">
+      <div class="price-name">Enterprise</div>
+      <div class="price-desc">Full-scale web applications, portals, and custom platforms.</div>
+      <div class="price-amount">
+        <span class="price-currency">₹</span>
+        <span class="price-num">1L+</span>
+      </div>
+      <div class="price-equiv">≈ $1,200+ USD · £960+ GBP · £1,100+ EUR</div>
+      <ul class="price-features">
+        <li>Unlimited pages & features</li>
+        <li>Web application development</li>
+        <li>Backend & database setup</li>
+        <li>Ongoing maintenance retainer</li>
+        <li>Unlimited revisions during build</li>
+        <li>Custom timeline</li>
+      </ul>
+      <a href="contact.html" class="price-btn">Talk to Us →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT STRIP -->
+<section id="contact-strip">
+  <div class="contact-info reveal">
+    <h2>Ready to<br/>get started?</h2>
+    <p>Reach us on WhatsApp or email — we usually respond within a few hours.</p>
+  </div>
+  <div class="contact-channels reveal">
+    <a href="https://wa.me/447795807653" target="_blank" class="contact-channel">
+      <div class="channel-icon channel-wa">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+      </div>
+      <div class="channel-text">
+        <strong>WhatsApp</strong>
+        <span>+44 7795 807653</span>
+      </div>
+    </a>
+    <a href="mailto:coffeeconverters4@gmail.com" class="contact-channel">
+      <div class="channel-icon channel-mail">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
+      </div>
+      <div class="channel-text">
+        <strong>Email</strong>
+        <span>coffeeconverters4@gmail.com</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="index.html" class="f-logo">Coffee Converters</a>
+  <div class="f-copy">© 2025 Coffee Converters. All rights reserved.</div>
+  <div class="f-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="admin-auth.html">Admin</a>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }});
+  }, { threshold: 0.12 });
+  reveals.forEach(el => io.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Login — Coffee Converters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --white: #ffffff; --off-white: #f7f6f3; --warm-grey: #ede9e3;
+      --light-grey: #d8d4cd; --mid-grey: #9a9490; --charcoal: #2a2826;
+      --near-black: #1a1816; --gold: #c8a96e; --red: #c0392b;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--off-white); color: var(--charcoal);
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 2rem;
+      position: relative; overflow: hidden;
+    }
+
+    /* Background grid */
+    body::before {
+      content: ''; position: fixed; inset: 0; pointer-events: none;
+      background-image: linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+
+    .auth-logo {
+      display: flex; flex-direction: column; align-items: center; gap: 0.8rem;
+      margin-bottom: 2.5rem; text-decoration: none;
+    }
+    .auth-logo img { height: 52px; }
+    .auth-logo-name {
+      font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 800;
+      letter-spacing: 0.06em; text-transform: uppercase; color: var(--near-black);
+    }
+    .auth-logo-sub { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mid-grey); }
+
+    .auth-box {
+      background: var(--white); border-radius: 8px;
+      padding: 3rem 2.8rem; width: 100%; max-width: 420px;
+      border: 1px solid var(--warm-grey);
+      box-shadow: 0 8px 48px rgba(0,0,0,0.07);
+      position: relative; z-index: 1;
+    }
+
+    .auth-box h1 {
+      font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 800;
+      color: var(--near-black); margin-bottom: 0.4rem; letter-spacing: -0.01em;
+    }
+    .auth-box p { font-size: 0.85rem; color: var(--mid-grey); margin-bottom: 2rem; }
+
+    .auth-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: #fef3e2; border: 1px solid #f5cc8a; border-radius: 20px;
+      padding: 0.3rem 0.8rem; font-size: 0.68rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: #8a6000; font-weight: 600; margin-bottom: 1.8rem;
+    }
+    .auth-badge::before { content: '🔒'; font-size: 0.7rem; }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1.2rem; }
+    label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--charcoal); }
+
+    input {
+      width: 100%; padding: 0.85rem 1rem;
+      border: 1.5px solid var(--light-grey); border-radius: 3px;
+      background: var(--off-white); font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; color: var(--charcoal); transition: all 0.2s; outline: none;
+    }
+    input:focus { border-color: var(--charcoal); background: var(--white); box-shadow: 0 0 0 3px rgba(26,24,22,0.06); }
+    input.error { border-color: var(--red); }
+
+    .error-msg {
+      background: #fdecea; color: #8b1a1a; border: 1px solid #f5a0a0;
+      border-radius: 3px; padding: 0.75rem 1rem; font-size: 0.83rem;
+      margin-bottom: 1.2rem; display: none;
+    }
+    .error-msg.visible { display: block; }
+
+    .btn-login {
+      width: 100%; padding: 0.95rem; background: var(--near-black); color: var(--white);
+      border: none; border-radius: 3px; cursor: pointer;
+      font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase; margin-top: 0.5rem;
+      transition: background 0.25s ease;
+    }
+    .btn-login:hover { background: var(--charcoal); }
+
+    .lockout-note { margin-top: 1.5rem; font-size: 0.75rem; color: var(--mid-grey); text-align: center; line-height: 1.6; }
+    .back-link { display: block; text-align: center; margin-top: 1.5rem; font-size: 0.78rem; color: var(--mid-grey); text-decoration: none; transition: color 0.2s; }
+    .back-link:hover { color: var(--charcoal); }
+
+    /* attempt counter */
+    .attempt-bar {
+      display: flex; gap: 0.3rem; margin-bottom: 1.5rem;
+    }
+    .attempt-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--light-grey); transition: background 0.3s; }
+    .attempt-dot.used { background: var(--red); }
+  </style>
+</head>
+<body>
+
+  <a href="index.html" class="auth-logo">
+    <img src="logo.png" alt="Coffee Converters"/>
+    <div class="auth-logo-name">Coffee Converters</div>
+    <div class="auth-logo-sub">Admin Portal</div>
+  </a>
+
+  <div class="auth-box">
+    <div class="auth-badge">Restricted Access</div>
+    <h1>Admin Sign In</h1>
+    <p>Enter your credentials to access the request dashboard.</p>
+
+    <div class="attempt-bar" id="attempt-bar">
+      <div class="attempt-dot" id="dot-1"></div>
+      <div class="attempt-dot" id="dot-2"></div>
+      <div class="attempt-dot" id="dot-3"></div>
+    </div>
+
+    <div class="error-msg" id="error-msg"></div>
+
+    <div class="form-group">
+      <label for="admin-email">Email</label>
+      <input type="email" id="admin-email" placeholder="coffeeconverters4@gmail.com" autocomplete="email"/>
+    </div>
+    <div class="form-group">
+      <label for="admin-pass">Password</label>
+      <input type="password" id="admin-pass" placeholder="••••••••••••" autocomplete="current-password"/>
+    </div>
+
+    <button class="btn-login" id="login-btn" onclick="attemptLogin()">Sign In →</button>
+
+    <div class="lockout-note" id="lockout-note">3 attempts remaining before temporary lockout.</div>
+    <a href="index.html" class="back-link">← Back to website</a>
+  </div>
+
+<script>
+  // Credentials (hashed check in real prod — this is a static demo)
+  const ADMIN_EMAIL = 'coffeeconverters4@gmail.com';
+  const ADMIN_PASS  = 'Dhimaan@2020';
+  const MAX_ATTEMPTS = 3;
+  const LOCKOUT_MS = 5 * 60 * 1000; // 5 minutes
+
+  let attempts = parseInt(sessionStorage.getItem('cc_login_attempts') || '0');
+  let lockedUntil = parseInt(sessionStorage.getItem('cc_locked_until') || '0');
+
+  // Enter key support
+  document.getElementById('admin-pass').addEventListener('keydown', e => { if(e.key === 'Enter') attemptLogin(); });
+  document.getElementById('admin-email').addEventListener('keydown', e => { if(e.key === 'Enter') document.getElementById('admin-pass').focus(); });
+
+  updateUI();
+
+  function updateUI() {
+    for(let i = 1; i <= 3; i++) {
+      document.getElementById(`dot-${i}`).classList.toggle('used', i <= attempts);
+    }
+    const remaining = MAX_ATTEMPTS - attempts;
+    const note = document.getElementById('lockout-note');
+    if(isLocked()) {
+      const mins = Math.ceil((lockedUntil - Date.now()) / 60000);
+      note.textContent = `Account locked. Try again in ${mins} minute${mins !== 1 ? 's' : ''}.`;
+      document.getElementById('login-btn').disabled = true;
+    } else {
+      note.textContent = `${remaining} attempt${remaining !== 1 ? 's' : ''} remaining before temporary lockout.`;
+      document.getElementById('login-btn').disabled = false;
+    }
+  }
+
+  function isLocked() {
+    return Date.now() < lockedUntil;
+  }
+
+  function showError(msg) {
+    const el = document.getElementById('error-msg');
+    el.textContent = msg; el.classList.add('visible');
+    document.getElementById('admin-email').classList.add('error');
+    document.getElementById('admin-pass').classList.add('error');
+    setTimeout(() => {
+      el.classList.remove('visible');
+      document.getElementById('admin-email').classList.remove('error');
+      document.getElementById('admin-pass').classList.remove('error');
+    }, 4000);
+  }
+
+  function attemptLogin() {
+    if(isLocked()) { updateUI(); return; }
+
+    const email = document.getElementById('admin-email').value.trim();
+    const pass  = document.getElementById('admin-pass').value;
+
+    if(email === ADMIN_EMAIL && pass === ADMIN_PASS) {
+      // Success
+      sessionStorage.setItem('cc_admin_auth', 'true');
+      sessionStorage.removeItem('cc_login_attempts');
+      sessionStorage.removeItem('cc_locked_until');
+      document.getElementById('login-btn').textContent = '✓ Redirecting…';
+      setTimeout(() => { window.location.href = 'admin.html'; }, 600);
+    } else {
+      attempts++;
+      sessionStorage.setItem('cc_login_attempts', attempts);
+      if(attempts >= MAX_ATTEMPTS) {
+        lockedUntil = Date.now() + LOCKOUT_MS;
+        sessionStorage.setItem('cc_locked_until', lockedUntil);
+        showError('Too many failed attempts. Account locked for 5 minutes.');
+      } else {
+        showError(`Invalid credentials. ${MAX_ATTEMPTS - attempts} attempt${MAX_ATTEMPTS - attempts !== 1 ? 's' : ''} left.`);
+      }
+      updateUI();
+    }
+  }
+</script>
+</body>
+</html>
